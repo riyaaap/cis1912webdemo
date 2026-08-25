@@ -36,12 +36,10 @@ tasks: list[Task] = []
 def get_tasks():
     return tasks
 
-
 @app.post("/tasks")
 def create_task(task: TaskCreate):
     tasks.append(Task(id=str(uuid4()), task=task.task, completed=False))
     return tasks
-
 
 @app.delete("/tasks/{id}")
 def delete_task(id: str):
@@ -49,7 +47,7 @@ def delete_task(id: str):
     if len(matches) == 0:
         raise HTTPException(status_code=404, detail="Task not found")
     idx = matches[0]
-    tasks.remove(tasks[idx])
+    del tasks[idx]
     return tasks
 
 

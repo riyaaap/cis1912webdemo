@@ -1,4 +1,4 @@
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Task } from "@/lib/types"
@@ -38,16 +38,13 @@ const TodoList: React.FC = () => {
 			})
 		},
 	})
+
 	const { mutateAsync: deleteTask } = useMutation({
-		mutationFn: async (id: number) => {
-			const response = await fetch(
-				`${import.meta.env.VITE_BACKEND_BASE_URL}/tasks/${id}`,
-				{
-					method: "DELETE",
-				}
-			)
-			const data = await response.json()
-			return data as Promise<Task>
+		mutationFn: async (taskId: string) => {
+			await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/tasks/${taskId}`, {
+				method: "DELETE",
+			})
+			return
 		},
 		onSuccess: async () => {
 			await client.invalidateQueries({
@@ -55,6 +52,7 @@ const TodoList: React.FC = () => {
 			})
 		},
 	})
+
 	return (
 		<Card className={cn(["w-[400px]"])}>
 			<CardContent className={cn(["space-y-2", "pt-6"])}>
@@ -90,13 +88,8 @@ const TodoList: React.FC = () => {
 								/>
 								<span>{task.task}</span>
 							</div>
-							<div className={cn(["flex", "items-center", "justify-around"])}>
-								<Button
-									onClick={() => deleteTask(task.id)}
-									className={buttonVariants({
-										size: "icon",
-										variant: "outline",
-									})}>
+							<div>
+								<Button variant="outline" onClick={() => deleteTask(task.id)}>
 									🗑️
 								</Button>
 							</div>
