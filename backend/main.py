@@ -19,6 +19,7 @@ app = FastAPI()
 
 origins = [
     "http://localhost:5173",
+    "http://10.103.3.25:5173"
 ]
 
 app.add_middleware(
